@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Advance Happy Birthday Chellamahh💖</title>
+<style>
+body{margin:0;font-family:Poppins,sans-serif;background:linear-gradient(135deg,#ff758c,#ff7eb3);overflow:hidden;color:#fff}
+.container{height:100vh;display:flex;justify-content:center;align-items:center;flex-direction:column;text-align:center}
+.card{background:rgba(255,255,255,.15);padding:25px;border-radius:25px;backdrop-filter:blur(12px);box-shadow:0 20px 40px rgba(0,0,0,.3);animation:fadeIn 2s;max-width:420px}
+h1{font-size:28px}
+p{font-size:17px}
+.heart{font-size:40px;animation:beat 1s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+button{margin-top:10px;padding:10px 20px;border:none;border-radius:30px;background:#ff4d6d;color:#fff;cursor:pointer}
+button:hover{transform:scale(1.1);background:#ff1e4d}
+#message{opacity:0;transition:1s;margin-top:10px}
+.show{opacity:1}
+img{width:110px;height:110px;border-radius:50%;border:3px solid #fff;object-fit:cover;margin-bottom:10px}
+.hearts span{position:absolute;width:20px;height:20px;background:pink;animation:float 10s linear infinite;bottom:-100px;border-radius:50%}
+@keyframes float{0%{transform:translateY(0) scale(0)}100%{transform:translateY(-1000px) scale(1);opacity:0}}
+#countdown{margin-top:10px;font-size:18px}
+canvas{position:absolute;top:0;left:0}
+input{margin-top:10px}
+</style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="hearts"><span></span><span></span><span></span><span></span><span></span></div>
+
+<div id="lockScreen" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#000;display:flex;justify-content:center;align-items:center;flex-direction:column;z-index:10;color:white;">
+<h2>Enter Secret Password 💖</h2>
+<input type="password" id="password" placeholder="Enter password" style="padding:10px;border-radius:10px;border:none;margin:10px;">
+<button onclick="unlock()">Unlock 🔓</button>
+</div>
+
+<div class="container" id="mainContent" style="display:none;">
+<div class="card">
+
+<img id="slide" src="" alt="memory">
+
+<div class="heart">❤️</div>
+<h1>Advance Happy Birthday Chellamahh❤️ 🎂</h1>
+<p id="typing"></p>
+
+<div id="countdown"></div>
+
+<input type="file" id="upload" accept="image/*" multiple>
+
+<button onclick="surprise()">Tap for Surprise 🎁</button>
+<p id="message"></p>
+
+<p id="letter" style="margin-top:10px;font-size:16px;"></p>
+
+</div>
+</div>
+
+<audio id="music" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+// Typing effect
+let text="You are my happiness, my peace, my everything 💖";
+let i=0;
+function typing(){
+ if(i<text.length){
+  document.getElementById("typing").innerHTML += text.charAt(i);
+  i++;
+  setTimeout(typing,50);
+ }
+}
+typing();
+
+// Image upload
+let images=[];
+let index=0;
+
+document.getElementById("upload").addEventListener("change",function(e){
+ const files=e.target.files;
+ images=[];
+ for(let i=0;i<files.length;i++){
+  images.push(URL.createObjectURL(files[i]));
+ }
+ console.assert(Array.isArray(images),"Images should be array");
+ console.assert(images.length>0,"Images should not be empty");
+ if(images.length>0){
+  document.getElementById("slide").src=images[0];
+ }
+});
+
+setInterval(()=>{
+ if(images.length===0) return;
+ index=(index+1)%images.length;
+ document.getElementById("slide").src=images[index];
+},3000);
+
+// Countdown
+let countDate=new Date("April 17, 2026 00:00:00").getTime();
+setInterval(()=>{
+ let now=new Date().getTime();
+ let gap=countDate-now;
+ if(gap<0){
+  document.getElementById("countdown").innerHTML="🎉 It's her birthday today!";
+  return;
+ }
+ let d=Math.floor(gap/(1000*60*60*24));
+ let h=Math.floor((gap%(1000*60*60*24))/(1000*60*60));
+ let m=Math.floor((gap%(1000*60*60))/(1000*60));
+ let s=Math.floor((gap%(1000*60))/1000);
+ document.getElementById("countdown").innerHTML=`⏳ ${d}d ${h}h ${m}m ${s}s`;
+},1000);
+
+function surprise(){
+ document.getElementById("message").classList.add("show");
+ document.getElementById("music").play().catch(()=>{});
+ fire();
+ typeLetter();
+}
+
+// FIXED Love letter function (removed syntax error)
+let letterText="From the day you came into my life, everything became beautiful 💖 You are my smile, my strength, my forever. I promise to love you more every single day 💕";
+let li=0;
+function typeLetter(){
+ let el=document.getElementById("letter");
+ function write(){
+  if(li<letterText.length){
+   el.innerHTML+=letterText.charAt(li);
+   li++;
+   setTimeout(write,40);
+  }
+ }
+ write();
+}
+
+// Fireworks
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let particles=[];
+
+function fire(){
+ for(let i=0;i<100;i++){
+  particles.push({
+   x:canvas.width/2,
+   y:canvas.height/2,
+   dx:(Math.random()-0.5)*5,
+   dy:(Math.random()-0.5)*5,
+   life:100
+  });
+ }
+ animate();
+}
+
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ particles.forEach((p,i)=>{
+  p.x+=p.dx;
+  p.y+=p.dy;
+  p.life--;
+  ctx.fillRect(p.x,p.y,2,2);
+  if(p.life<=0) particles.splice(i,1);
+ });
+ requestAnimationFrame(animate);
+}
+
+// Password
+function unlock(){
+ const pass=document.getElementById("password").value;
+ if(pass==="love123"){
+  document.getElementById("lockScreen").style.display="none";
+  document.getElementById("mainContent").style.display="flex";
+ }else{
+  alert("Wrong password 💔");
+ }
+}
+
+// Tests
+console.assert(typeof unlock==="function","Unlock exists");
+console.assert(document.getElementById("mainContent")!==null,"Main exists");
+</script>
+
+</body>
+</html>
